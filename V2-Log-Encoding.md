@@ -78,34 +78,33 @@ This is ignored as it can be inferred from the `LogTimeStamp` and the `IntervalL
 		
 The compressed payload is a Base64Encoded, ZLIB compressed encoding (RFC-1950) of an HdrHistogram.
 
-#### CompressedHeader format
+## CompressedHeader format
 	
 	DEFALTE(
-		[cookie][payloadLengthInBytes][normalizingIndexOffset][numberOfSignificantValueDigits][lowestTrackableUnitValue][highestTrackableValue][integerToDoubleValueConversionRatio][CompressedContents]		
+		[Cookie][payloadLengthInBytes][normalizingIndexOffset][numberOfSignificantValueDigits][lowestTrackableUnitValue][highestTrackableValue][integerToDoubleValueConversionRatio][CompressedContents]		
 	)
 	
 The Zlib compressed payload of an HdrHistogram.
+The uncompressed payload is stored in binary in the following format
 
-#### cookie
+    01234567890123456789012345678901
+    [A ][B ][C ][D ][E     ][F     ][G....>
 
-#### payloadLengthInBytes
+* A. Cookie value. 32bit integer (4bytes) that stores a code for the type of Histogram.
+* B. Payload length as a 32bit integer (4bytes).
+* C. NomalizingIndex offset as an 32bit integer (4bytes). Currently not implemented in HdrHistogram.NET
+* D. Lowest Trackable Unit value as a 64bit integer (8bytes).
+* E. Highest Trackable Unit value as a 64bit integer (8bytes).
+* F. Integer to double conversion ratio as a double floating point number (8bytes)
+* G. Compressed contents
 
-#### normalizingIndexOffset
-
-#### numberOfSignificantValueDigits
-
-#### lowestTrackableUnitValue
-
-#### highestTrackableValue
-
-#### integerToDoubleValueConversionRatio
-
-#### CompressedContents
+### CompressedContents
 		
-	ZigZaggedEncoding(															-- long encoded in a ZigZag LEB128 format
-		[count]*																-- Read count values (as longs) and assign to current index.
+	ZigZaggedEncoding(
+		[count]*
 	)
 		
 The ZigZag encoded (LEB128 format) compression of the counts for an HdrHistogram.
 Consecutive 0 counts will be compressed into a single negative number indicating the span of the zero count sequence.
 Positive counts will be represented as the actual number.
+Counts are recorded as 64bit integers.
