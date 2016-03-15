@@ -108,3 +108,8 @@ The ZigZag encoded (LEB128 format) compression of the counts for an HdrHistogram
 Consecutive 0 counts will be compressed into a single negative number indicating the span of the zero count sequence.
 Positive counts will be represented as the actual number.
 Counts are recorded as 64bit integers.
+
+# See also
+ * ZLIB RCF-1950 compression - [https://en.wikipedia.org/wiki/Zlib], [https://www.ietf.org/rfc/rfc1950.txt]
+ * Base64 Encoding - [https://en.wikipedia.org/wiki/Base64], [https://www.base64encode.org/]
+ * ZigZag LEB128 compression - [https://en.wikipedia.org/wiki/LEB128]
